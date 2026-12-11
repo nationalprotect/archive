@@ -1,0 +1,491 @@
+﻿@font-face {
+  font-family: 'Vazirmatn';
+  src: url('Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+body, input, button, select, textarea {
+  font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+}
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Tahoma, 'Vazirmatn', sans-serif; background: #f4f4f6; color: #333; direction: rtl; line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* کانتینر اصلی */
+.max-w-\[1040px\] { max-width: 1040px; margin: 0 auto; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.08); min-height: 100vh; display: flex; flex-direction: column; }
+
+/* هدر و منو */
+header { border-bottom: 4px solid #9e1b22; background: #fff; position: sticky; top: 0; z-index: 50; }
+header > div:first-child { padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; border-bottom: 1px solid #eee; }
+header img { height: 52px; width: auto; }
+header input[type="text"] { padding: 7px 14px; border: 1px solid #ddd; border-radius: 20px; font-size: 12px; background: #f9f9f9; }
+header nav { background: #f8f9fa; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+header nav ul { display: flex; flex-wrap: wrap; gap: 5px; }
+header nav ul a { display: block; padding: 12px 16px; font-size: 13px; font-weight: bold; color: #444; transition: 0.2s; }
+header nav ul a:hover { color: #9e1b22; background: #fff; }
+.hidden { display: none !important; }
+@media (min-width: 768px) {
+  .md\:flex { display: flex !important; }
+  .md\:hidden { display: none !important; }
+}
+
+/* اسلایدر اصلی */
+#hero-slider { position: relative; aspect-ratio: 968 / 423; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; margin: 16px 0; border: 1px solid #e5e7eb; }
+#slides-wrapper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s; }
+.opacity-100 { opacity: 1; }
+.opacity-0 { opacity: 0; pointer-events: none; }
+#prev-slide, #next-slide { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; z-index: 10; }
+#prev-slide { right: 12px; }
+#next-slide { left: 12px; }
+#prev-slide:hover, #next-slide:hover { background: #9e1b22; }
+#slider-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: rgba(0,0,0,0.4); padding: 5px 10px; border-radius: 20px; z-index: 10; }
+#slider-dots button {
+  width: 8px !important;
+  height: 8px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+}
+#slider-dots button.bg-npRed {
+  background: #9e1b22 !important;
+  transform: scale(1.25);
+}
+
+/* بخش اصلی و نوار اخبار */
+main { padding: 0 20px 30px; display: flex; flex-direction: column; gap: 28px; }
+main > section:nth-child(2) { background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+main > section:nth-child(2) > a:first-child { background: #9e1b22; color: #fff; padding: 4px 12px; border-radius: 6px; font-weight: bold; font-size: 12px; white-space: nowrap; }
+
+/* ۴ باکس دسته‌بندی اصلی */
+main > section:nth-child(3) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 768px) { main > section:nth-child(3) { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { main > section:nth-child(3) { grid-template-columns: 1fr; } }
+main > section:nth-child(3) > a { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff; transition: 0.2s; }
+main > section:nth-child(3) > a:hover { box-shadow: 0 6px 15px rgba(0,0,0,0.08); transform: translateY(-2px); }
+main > section:nth-child(3) h3 { font-size: 12px; text-align: center; padding: 10px; background: #f9fafb; border-bottom: 1px solid #eee; color: #222; }
+.hover-img-wrap { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+.hover-img-wrap img.img-hover { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s; }
+.hover-img-wrap:hover img.img-hover { opacity: 1; }
+
+/* باکس راهکارهای BMS */
+main > section:nth-child(4) { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+main > section:nth-child(4) > div:first-child,
+main > section:nth-child(5) > div:first-child,
+main > section:nth-child(6) > div:first-child { background: #f3f4f6; padding: 10px 16px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
+main h2 { font-size: 14px; color: #d67900; font-weight: bold; }
+main > section:nth-child(4) > div:last-child { padding: 16px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; text-align: center; }
+@media (max-width: 768px) { main > section:nth-child(4) > div:last-child { grid-template-columns: repeat(3, 1fr); } }
+main > section:nth-child(4) img { height: 54px; margin: 0 auto 8px; object-fit: contain; }
+main > section:nth-child(4) span { font-size: 12px; font-weight: bold; color: #444; }
+
+/* کاروسل اخبار و محصولات */
+main > section:nth-child(5), main > section:nth-child(6) { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+#news-carousel, #products-carousel { padding: 16px; display: flex; gap: 16px; overflow-x: auto; scroll-behavior: smooth; }
+#news-carousel article { width: 250px; flex-shrink: 0; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; background: #fafafa; display: flex; flex-direction: column; justify-content: space-between; }
+#news-carousel img { width: 100%; height: 145px; object-fit: cover; border-bottom: 1px solid #eee; }
+#news-carousel h3 { font-size: 12px; color: #d67900; padding: 10px 10px 4px; }
+#news-carousel p { font-size: 11px; color: #666; padding: 0 10px 10px; }
+#news-carousel a.hover\:underline { display: inline-block; padding: 0 10px 10px; font-size: 11px; color: #9e1b22; font-weight: bold; }
+
+#products-carousel > div { width: 185px; flex-shrink: 0; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; text-align: center; background: #fff; }
+#products-carousel img { width: 100%; height: 120px; object-fit: contain; margin-bottom: 8px; }
+#products-carousel h3 { font-size: 12px; color: #333; line-height: 1.4; }
+
+/* فوتر ۴ ستونه */
+footer { background: #f1f2f4; border-top: 4px solid #d1d5db; font-size: 12px; color: #555; margin-top: auto; }
+footer > div:first-child { padding: 24px 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 768px) { footer > div:first-child { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { footer > div:first-child { grid-template-columns: 1fr; } }
+footer h3 { font-size: 13px; color: #9e1b22; border-bottom: 1px solid #ccc; padding-bottom: 6px; margin-bottom: 10px; }
+footer ul li { margin-bottom: 6px; }
+footer input { width: 100%; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 6px; font-size: 11px; }
+footer button[type="submit"] { width: 100%; background: #9e1b22; color: #fff; border: none; padding: 7px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+footer > div:last-child { background: #e5e7eb; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; }
+footer > div:last-child img { height: 32px; }
+
+.text-npRed { color: #9e1b22 !important; }
+.text-npOrange { color: #d67900 !important; }
+.bg-npRed { background-color: #9e1b22 !important; color: #fff !important; }
+
+#mobile-menu-btn { display: none; }
+@media (max-width: 767px) { #mobile-menu-btn { display: block; } }
+
+/* نمایش صحیح ۴ باکس دسته‌بندی */
+.hover-img-wrap { position: relative; width: 100%; height: 150px; overflow: hidden; background: #fff; }
+.hover-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+/* اصلاح رنگ‌ها و دکمه‌های کاروسل */
+main h2 a { color: #d67900 !important; }
+main h2 a:hover { color: #9e1b22 !important; }
+main section button { background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 2px 8px; cursor: pointer; font-size: 12px; color: #444; }
+main section button:hover { background: #9e1b22; color: #fff; border-color: #9e1b22; }
+
+/* ۱. یکدست‌سازی فونت و رنگ‌های برند */
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #2d3748; }
+a { color: inherit; text-decoration: none; }
+
+/* ۲. اصلاح کامل منوی هدر (یک خطی و بدون شکستگی) */
+header nav { background: #f8f9fa; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #eee; }
+header nav ul { display: flex; align-items: center; flex-wrap: nowrap; gap: 2px; }
+header nav ul a { display: block; padding: 11px 12px; font-size: 12.5px; font-weight: bold; color: #374151; white-space: nowrap; }
+header nav ul a:hover { color: #9e1b22; background: #fff; }
+header nav > span { font-size: 11px; color: #6b7280; white-space: nowrap; }
+@media (max-width: 850px) { header nav > span { display: none; } }
+
+/* ۳. اصلاح تیتر و ظاهر ۴ کارت دسته‌بندی اصلی */
+main > section:nth-child(3) h3 { font-size: 12.5px; font-weight: bold; color: #9e1b22; background: #fdf2f2; padding: 10px 8px; border-bottom: 1px solid #f5c6cb; }
+main > section:nth-child(3) > a:hover h3 { background: #9e1b22; color: #fff; }
+
+/* ۴. اصلاح رنگ تیترهای کاروسل اخبار و محصولات */
+#news-carousel h3 a { color: #d67900 !important; font-size: 12.5px; line-height: 1.5; display: block; }
+#news-carousel h3 a:hover { color: #9e1b22 !important; }
+#products-carousel h3 a { color: #1f2937 !important; font-size: 12px; }
+#products-carousel h3 a:hover { color: #9e1b22 !important; }
+
+/* ۵. اصلاح استایل دکمه‌های قبلی و بعدی بخش‌ها */
+main section > div:first-child a { font-size: 11.5px; color: #6b7280; font-weight: bold; }
+main section > div:first-child a:hover { color: #9e1b22; }
+
+.text-npOrange,
+main h2,
+main h2 a,
+#news-carousel h3,
+#news-carousel h3 a {
+  color: #9e1b22 !important;
+}
+
+#news-carousel h3 a:hover {
+  color: #7a1218 !important;
+}
+
+/* ۱. اصلاح کامل هدر و دکمه منو در موبایل */
+@media (max-width: 767px) {
+  header > div:first-child { padding: 10px 14px; flex-wrap: nowrap; }
+  header img { height: 38px !important; }
+  header nav { display: none !important; }
+  
+  /* مخفی کردن فرم جستجو و شماره تماس دسکتاپ در هدر موبایل */
+  header form,
+  header > div:first-child > div > div:first-child { display: none !important; }
+
+  /* ظاهر زیبا و استاندارد دکمه همبرگری منو */
+  #mobile-menu-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #fdf2f2;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    color: #9e1b22;
+    cursor: pointer;
+    padding: 0;
+  }
+  #mobile-menu-btn svg { width: 22px; height: 22px; }
+
+  /* ظاهر منوی بازشونده موبایل */
+  #mobile-menu {
+    background: #fff;
+    border-top: 1px solid #eee;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+  }
+  #mobile-menu.hidden { display: none !important; }
+  #mobile-menu form { display: block !important; position: relative; margin-bottom: 8px; }
+  #mobile-menu form input { width: 100%; border-radius: 8px; padding: 8px 12px 8px 36px; }
+  #mobile-menu form button { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #666; }
+  #mobile-menu form svg { width: 16px; height: 16px; }
+  #mobile-menu a { display: block; padding: 10px 12px; border-radius: 6px; font-size: 13px; font-weight: bold; color: #333; }
+  #mobile-menu a:hover, #mobile-menu a:first-of-type { background: #fdf2f2; color: #9e1b22; }
+}
+
+/* ۲. اصلاح ابعاد اسلایدر، فاصله‌ها و شبکه کارت‌ها در گوشی */
+@media (max-width: 640px) {
+  main { padding: 0 12px 24px; gap: 18px; }
+  #hero-slider { margin: 12px 0; aspect-ratio: 16 / 8.5; height: auto; }
+  #prev-slide, #next-slide { width: 28px; height: 28px; }
+  #prev-slide svg, #next-slide svg { width: 16px; height: 16px; }
+  
+  /* چیدمان ۲ ستونه راهکارهای BMS در موبایل */
+  main > section:nth-child(4) > div:last-child { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
+}
+
+/* غیرفعال کردن چسبندگی هدر در موبایل و حالت افقی (Landscape) */
+@media (max-width: 1024px), (max-height: 550px) {
+  header {
+    position: relative !important;
+    top: auto !important;
+  }
+}
+
+/* جمع‌وجور کردن هدر در حالت لنداسکیپ گوشی */
+@media (max-height: 500px) and (orientation: landscape) {
+  header > div:first-child { padding: 6px 14px; }
+  header img { height: 34px !important; }
+  header nav ul a { padding: 7px 10px; font-size: 12px; }
+}
+
+/* اصلاح چیدمان صفحه جزئیات محصول */
+.detail-box { border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; padding: 20px; margin-bottom: 20px; }
+.detail-header { display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: center; }
+@media (max-width: 768px) { .detail-header { grid-template-columns: 1fr; text-align: center; } }
+.detail-img { border: 1px solid #eee; border-radius: 10px; padding: 12px; background: #fafafa; }
+.detail-img img { max-height: 220px; width: auto; margin: 0 auto; object-fit: contain; }
+.related-grid { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; }
+@media (max-width: 768px) { .related-grid { grid-template-columns: repeat(2, 1fr); } }
+.rel-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; text-align: center; background: #fafafa; display: flex; flex-direction: column; justify-content: space-between; }
+.rel-card img { height: 90px; width: auto; margin: 0 auto 8px; object-fit: contain; }
+.rel-card h4 { font-size: 12px; color: #333; line-height: 1.5; }
+
+/* اصلاح قطعی صفحه جزئیات محصول و مقالات */
+.detail-box { display: block !important; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; padding: 20px; margin-bottom: 20px; }
+.detail-header { display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: center; }
+@media (max-width: 768px) { .detail-header { grid-template-columns: 1fr; text-align: center; } }
+.detail-img { border: 1px solid #eee; border-radius: 10px; padding: 12px; background: #fafafa; }
+.detail-img img { max-height: 220px; width: auto; margin: 0 auto; object-fit: contain; }
+.rich-content p { margin-bottom: 10px; }
+.rich-content ul { list-style: disc; padding-right: 22px; margin: 10px 0; }
+.rich-content li { margin-bottom: 6px; }
+.rich-content table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12.5px; }
+.rich-content td, .rich-content th { border: 1px solid #e5e7eb; padding: 8px 10px; }
+.related-grid { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; margin-top: 12px; }
+@media (max-width: 768px) { .related-grid { grid-template-columns: repeat(2, 1fr); } }
+.rel-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; text-align: center; background: #fafafa; display: flex; flex-direction: column; justify-content: space-between; }
+.rel-card img { height: 90px; width: auto; margin: 0 auto 8px; object-fit: contain; }
+.rel-card h4 { font-size: 12px; color: #333; line-height: 1.5; }
+
+/* استایل زیبا برای جدول مشخصات فنی و تب‌های استخراج‌شده */
+.rich-content ul.k2tabber_nav,
+.rich-content .tabbernav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 16px 0 8px !important;
+  border-bottom: 2px solid #9e1b22;
+}
+.rich-content ul.k2tabber_nav li a,
+.rich-content .tabbernav li a {
+  display: block;
+  padding: 6px 14px;
+  background: #fdf2f2;
+  color: #9e1b22;
+  border-radius: 6px 6px 0 0;
+  font-weight: bold;
+  font-size: 12px;
+}
+.rich-content .k2tabber_tab,
+.rich-content .tabbertab {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #fafafa;
+}
+.rich-content table tr:first-child td,
+.rich-content table th {
+  background: #9e1b22 !important;
+  color: #fff !important;
+  font-weight: bold;
+}
+.rich-content table tr:nth-child(even) td {
+  background: #fdf2f2;
+}
+
+/* مرتب‌سازی جدول مشخصات فنی و چیدمان متن داخل محصول */
+.rich-content { direction: rtl; text-align: right; }
+.rich-content > div, .rich-content > p:empty { margin-top: 0 !important; padding-top: 0 !important; }
+.rich-content table {
+  width: 100% !important;
+  max-width: 100% !important;
+  direction: ltr;
+  text-align: left;
+  border-collapse: collapse;
+  margin: 16px 0 !important;
+}
+.rich-content table td { padding: 8px 12px !important; border: 1px solid #e5e7eb !important; }
+.rich-content table td:first-child { font-weight: bold; width: 38%; background: #9e1b22 !important; color: #fff !important; }
+.rich-content table tr:first-child td { text-align: center; background: #7a1218 !important; color: #fff !important; font-size: 13px; }
+
+/* حذف فاصله خالی ناشی از خطوط خالی جوملا در ابتدای توضیحات */
+.rich-content br:first-child,
+.rich-content p:first-child:empty,
+.rich-content div:first-child:empty {
+  display: none !important;
+}
+#prod-body {
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+}
+
+/* اصلاح قطعی چیدمان صفحه درباره ما و تماس با ما */
+section.info-card {
+  display: block !important;
+  grid-template-columns: none !important;
+  flex-direction: column !important;
+}
+
+section.info-card .contact-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 16px !important;
+}
+
+@media (max-width: 640px) {
+  section.info-card .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+  section.info-card .contact-grid .c-box {
+    grid-column: span 1 !important;
+  }
+}
+
+/* ۱. بزرگ‌تر و شکیل‌تر شدن هدر و فوتر */
+header > div:first-child { padding: 16px 24px !important; }
+header img { height: 58px !important; }
+header nav ul a { padding: 13px 15px !important; font-size: 13px !important; }
+
+/* دکمه تغییر زبان */
+.lang-btn {
+  background: #fdf2f2;
+  color: #9e1b22;
+  border: 1px solid #f5c6cb;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.lang-btn:hover { background: #9e1b22; color: #fff; }
+
+/* ۲. چیدمان ۴ ستونه فوتر با بخش شبکه‌های اجتماعی */
+footer > div:first-child {
+  padding: 32px 24px !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 24px !important;
+}
+@media (max-width: 850px) {
+  footer > div:first-child { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 500px) {
+  footer > div:first-child { grid-template-columns: 1fr !important; }
+}
+.social-links { display: flex; flex-direction: column; gap: 8px; }
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #4b5563;
+  transition: 0.2s;
+}
+.social-links a:hover { color: #9e1b22; transform: translateX(-3px); }
+
+/* ۳. پشتیبانی از حالت چپ‌به‌راست (انگلیسی) */
+html[dir="ltr"] body { direction: ltr; text-align: left; }
+html[dir="ltr"] .social-links a:hover { transform: translateX(3px); }
+
+/* چپ‌چین کردن کامل محتوا، لیست‌ها و کادرها در حالت انگلیسی */
+html[dir="ltr"] .rich-content,
+html[dir="ltr"] .rich-content p,
+html[dir="ltr"] .rich-content div,
+html[dir="ltr"] .info-card,
+html[dir="ltr"] .sol-card,
+html[dir="ltr"] .art-card,
+html[dir="ltr"] main {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html[dir="ltr"] .rich-content ul {
+  padding-right: 0 !important;
+  padding-left: 22px !important;
+}
+
+/* ۱. حذف کامل کادر مزاحم هاور و امتیازدهی گوگل ترنسلیت هنگام بردن موس روی متن */
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+/* ۲. افزایش ارتفاع و شکوه واقعی هدر و فوتر */
+header > div:first-child {
+  min-height: 92px !important;
+  padding: 18px 28px !important;
+}
+header img {
+  height: 64px !important;
+}
+footer > div:first-child {
+  min-height: 210px !important;
+  padding: 40px 28px !important;
+  align-content: center;
+}
+footer > div:last-child {
+  padding: 16px 28px !important;
+}
+
+/* قفل کردن ارتفاع و محدود کردن خطوط متن در کارت‌های اخبار و محصولات */
+#news-carousel article {
+  height: 295px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+}
+
+#news-carousel h3 a {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  height: 38px !important;
+}
+
+#news-carousel p {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  height: 54px !important;
+}
+
+#products-carousel > div {
+  height: 205px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+#products-carousel h3 a {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  height: 36px !important;
+}
+

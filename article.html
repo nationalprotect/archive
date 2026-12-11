@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطالعه مطلب | اتوماسیون افق - NP</title>
+  <link href="templates/ofogh/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="max-w-[1040px]">
+    <header>
+      <div>
+        <a href="index.html"><img src="images/logo/logo.png" alt="اتوماسیون افق - NP" /></a>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="font-size:12px; background:#f9fafb; padding:6px 12px; border-radius:8px; border:1px solid #eee;">
+            <strong style="color:#9e1b22;">مشاوره و فروش:</strong> <a href="tel:02122621476" dir="ltr">۰۲۱-۲۲۶۲۱۴۷۶</a>
+          </div>
+          <button id="mobile-menu-btn" aria-label="منو">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="products.html">محصولات و تجهیزات</a></li>
+          <li><a href="solutions.html">راهکارهای BMS</a></li>
+          <li><a href="archive.html?cat=articles">مقالات و آموزش</a></li>
+          <li><a href="archive.html?cat=news">اخبار و تازه‌ها</a></li>
+          <li><a href="about-contact.html">درباره ما و تماس</a></li>
+        </ul>
+        <span>آرشیو مقالات و اخبار NP</span>
+      </nav>
+      <div id="mobile-menu" class="hidden">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="products.html">محصولات و تجهیزات</a>
+        <a href="solutions.html">راهکارهای BMS</a>
+        <a href="archive.html?cat=articles">مقالات و آموزش</a>
+        <a href="archive.html?cat=news">اخبار و تازه‌ها</a>
+        <a href="about-contact.html">درباره ما و تماس</a>
+      </div>
+    </header>
+
+    <main style="padding-top:20px;">
+      <div style="font-size:12px; color:#666; margin-bottom:12px;">
+        <a href="index.html">صفحه اصلی</a> / <a id="back-link" href="archive.html">آرشیو مطالب</a> / <span id="bread-title" style="color:#9e1b22; font-weight:bold;">جزئیات</span>
+      </div>
+
+      <article class="detail-box">
+        <h1 id="art-title" style="font-size:18px; color:#9e1b22; font-weight:bold; margin-bottom:14px; line-height:1.6;">در حال بارگذاری...</h1>
+        <div id="art-img-wrap" style="text-align:center; margin-bottom:16px;">
+          <img id="art-img" src="" alt="" style="max-height:320px; margin:0 auto; border-radius:10px; border:1px solid #eee;" />
+        </div>
+        <div id="art-body" class="rich-content"></div>
+      </article>
+    </main>
+
+    <footer>
+      <div>
+        <div>
+          <h3>دسترسی سریع</h3>
+          <ul>
+            <li><a href="index.html">• صفحه اصلی</a></li>
+            <li><a href="products.html">• لیست محصولات</a></li>
+            <li><a href="solutions.html">• راهکارهای BMS</a></li>
+          </ul>
+        </div>
+        <div style="grid-column: span 3;">
+          <h3>تماس با اتوماسیون افق</h3>
+          <p><strong>دفتر مرکزی:</strong> تهران، ۲۲۶۲۱۴۷۲ - ۲۲۶۲۱۴۷۴ | <strong>مشاوره و فروش:</strong> ۰۲۱-۲۲۶۲۱۴۷۶</p>
+        </div>
+      </div>
+      <div>
+        <p>Copyright 2016 © By National Protect. All rights reserved.</p>
+        <img src="images/logo/footer-logo.png" alt="NP Footer" />
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
+        document.getElementById("mobile-menu")?.classList.toggle("hidden");
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const id = Number(params.get("id"));
+      const type = params.get("type") || "news";
+
+      const list = type === "articles"
+        ? (typeof ARTICLES_DATA !== "undefined" ? ARTICLES_DATA : [])
+        : (typeof NEWS_CAROUSEL !== "undefined" ? NEWS_CAROUSEL : []);
+
+      const item = list.find(x => x.id === id) || list[0];
+      if (item) {
+        document.title = getTxt(item, 'title') + " | اتوماسیون افق";
+        document.getElementById("bread-title").textContent = getTxt(item, 'title');
+        document.getElementById("art-title").textContent = getTxt(item, 'title');
+        document.getElementById("back-link").href = `archive.html?cat=${type}`;
+
+        if (item.img && !item.img.includes("logo.png")) {
+          document.getElementById("art-img").src = item.img;
+        } else {
+          document.getElementById("art-img-wrap").style.display = "none";
+        }
+
+        document.getElementById("art-body").innerHTML = getTxt(item, 'details') || `<p>${item.intro || ""}</p>`;
+      }
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

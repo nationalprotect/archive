@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مشخصات محصول | اتوماسیون افق - NP</title>
+  <link href="templates/ofogh/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .detail-box { border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; padding: 20px; margin-bottom: 20px; }
+    .detail-header { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: center; }
+    @media (max-width: 768px) { .detail-header { grid-template-columns: 1fr; } }
+    .detail-img { border: 1px solid #eee; border-radius: 10px; padding: 12px; background: #fafafa; text-align: center; }
+    .detail-img img { max-height: 240px; margin: 0 auto; object-fit: contain; }
+    .sec-title { font-size: 14px; font-weight: bold; color: #9e1b22; border-bottom: 2px solid #fdf2f2; padding-bottom: 8px; margin: 20px 0 12px; }
+    .rich-content { font-size: 13px; color: #374151; line-height: 1.9; }
+    .rich-content ul { list-style: disc; padding-right: 20px; margin: 8px 0; }
+    .rich-content img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb; margin: 12px auto; }
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 768px) { .related-grid { grid-template-columns: repeat(2, 1fr); } }
+    .rel-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; text-align: center; background: #fafafa; transition: 0.2s; }
+    .rel-card:hover { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .rel-card img { height: 100px; margin: 0 auto 8px; object-fit: contain; }
+    .rel-card h4 { font-size: 12px; color: #333; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="max-w-[1040px]">
+    <header>
+      <div>
+        <a href="index.html"><img src="images/logo/logo.png" alt="اتوماسیون افق - NP" /></a>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="font-size:12px; background:#f9fafb; padding:6px 12px; border-radius:8px; border:1px solid #eee;">
+            <strong style="color:#9e1b22;">مشاوره و فروش:</strong> <a href="tel:02122621476" dir="ltr">۰۲۱-۲۲۶۲۱۴۷۶</a>
+          </div>
+          <button id="mobile-menu-btn" aria-label="منو">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="products.html" style="color:#9e1b22; border-bottom:2px solid #9e1b22;">محصولات و تجهیزات</a></li>
+          <li><a href="solutions.html">راهکارهای BMS</a></li>
+          <li><a href="archive.html?cat=articles">مقالات و آموزش</a></li>
+          <li><a href="archive.html?cat=news">اخبار و تازه‌ها</a></li>
+          <li><a href="about-contact.html">درباره ما و تماس</a></li>
+        </ul>
+        <span>مشخصات فنی محصولات NP</span>
+      </nav>
+      <div id="mobile-menu" class="hidden">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="products.html">محصولات و تجهیزات</a>
+        <a href="solutions.html">راهکارهای BMS</a>
+        <a href="archive.html?cat=articles">مقالات و آموزش</a>
+        <a href="archive.html?cat=news">اخبار و تازه‌ها</a>
+        <a href="about-contact.html">درباره ما و تماس</a>
+      </div>
+    </header>
+
+    <main style="padding-top:20px;">
+      <!-- نوار مسیر (Breadcrumb) -->
+      <div style="font-size:12px; color:#666; margin-bottom:12px;">
+        <a href="index.html">صفحه اصلی</a> / <a href="products.html">محصولات</a> / <span id="bread-title" style="color:#9e1b22; font-weight:bold;">جزئیات محصول</span>
+      </div>
+
+      <!-- باکس اصلی مشخصات محصول -->
+      <article class="detail-box">
+        <div class="detail-header">
+          <div>
+            <h1 id="prod-title" style="font-size:18px; color:#9e1b22; font-weight:bold; margin-bottom:10px;">در حال بارگذاری...</h1>
+            <p id="prod-intro" style="font-size:13px; color:#555; line-height:1.8;"></p>
+          </div>
+          <div class="detail-img">
+            <img id="prod-img" src="" alt="" />
+          </div>
+        </div>
+
+        <!-- متن کامل، ویژگی‌ها و دیاگرام نصب -->
+        <div id="prod-body" class="rich-content" style="margin-top:20px; border-top:1px solid #eee; padding-top:16px;"></div>
+		<div id="prod-gallery" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:12px; margin-top:16px;"></div>
+
+      </article>
+
+      <!-- پیشنهاد مدرن: ۴ محصول مشابه به جای لیست طولانی ۴۰ تایی -->
+      <section class="detail-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="font-size:14px; color:#9e1b22; font-weight:bold;">سایر تجهیزات مرتبط</h3>
+          <a href="products.html" style="font-size:12px; color:#666;">مشاهده همه محصولات ←</a>
+        </div>
+        <div id="related-products" class="related-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <div>
+          <h3>دسترسی سریع</h3>
+          <ul>
+            <li><a href="index.html">• صفحه اصلی</a></li>
+            <li><a href="products.html">• لیست محصولات</a></li>
+            <li><a href="solutions.html">• راهکارهای BMS</a></li>
+          </ul>
+        </div>
+        <div style="grid-column: span 3;">
+          <h3>تماس با اتوماسیون افق</h3>
+          <p><strong>دفتر مرکزی:</strong> تهران، ۲۲۶۲۱۴۷۲ - ۲۲۶۲۱۴۷۴ | <strong>مشاوره و فروش:</strong> ۰۲۱-۲۲۶۲۱۴۷۶</p>
+        </div>
+      </div>
+      <div>
+        <p>Copyright 2016 © By National Protect. All rights reserved.</p>
+        <img src="images/logo/footer-logo.png" alt="NP Footer" />
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
+        document.getElementById("mobile-menu")?.classList.toggle("hidden");
+      });
+
+      if (typeof PRODUCTS_DATA === "undefined") return;
+      const params = new URLSearchParams(window.location.search);
+      const id = Number(params.get("id")) || PRODUCTS_DATA[0]?.id;
+      const product = PRODUCTS_DATA.find(p => p.id === id) || PRODUCTS_DATA[0];
+
+      if (product) {
+	  
+		if (product.gallery && product.gallery.length > 0) {
+          document.getElementById("prod-gallery").innerHTML = product.gallery.map(g => 
+            `<a href="${g}" target="_blank" style="border:1px solid #eee; border-radius:8px; padding:8px; background:#fafafa; text-align:center;"><img src="${g}" style="max-height:150px; margin:0 auto; object-fit:contain;" /></a>`
+          ).join("");
+        }
+		
+        document.title = getTxt(product, 'title') + " | اتوماسیون افق";
+        document.getElementById("bread-title").textContent = getTxt(product, 'title');
+        document.getElementById("prod-title").textContent = getTxt(product, 'title');
+        document.getElementById("prod-img").src = product.img;
+        document.getElementById("prod-img").alt = getTxt(product, 'title');
+        document.getElementById("prod-intro").textContent = product.intro || "سیستم هوشمند کنترل روشنایی و تاسیسات ساختمان NP";
+        document.getElementById("prod-body").innerHTML = product.details || "<p>برای دریافت کاتالوگ فنی و راهنمای نصب این محصول با بخش فنی اتوماسیون افق تماس بگیرید.</p>";
+      }
+
+      // نمایش ۴ محصول مرتبط به صورت تصادفی/هم‌دسته
+      const related = PRODUCTS_DATA.filter(p => p.id !== id).slice(0, 4);
+      document.getElementById("related-products").innerHTML = related.map(r => `
+        <a href="product-detail.html?id=${r.id}" class="rel-card">
+          <img src="${r.img}" alt="${r.title}" />
+          <h4>${r.title}</h4>
+        </a>
+      `).join("");
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

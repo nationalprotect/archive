@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NP - اتوماسیون افق | سیستم‌های هوشمند ساختمان و کنترل روشنایی</title>
+  <meta name="description" content="طراحی و تولید تجهیزات اتوماسیون ساختمان، خانه هوشمند و کنترل روشنایی NP National Protect. Home Automation, BMS, BAS" />
+  <meta name="keywords" content="کنترل یکپارچه روشنایی, کنترل روشنایی هوشمند, اتوماسیون ساختمان, خانه هوشمند, اتوماسیون افق, BMS" />
+  <link href="templates/ofogh/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+  
+  <link rel="stylesheet" href="style.css" />
+  
+  <style>
+    body { font-family: 'Vazirmatn', Tahoma, sans-serif; background-color: #f4f4f6; color: #333; }
+    /* اسکرول نرم برای کاروسل محصولات و اخبار */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* افکت تغییر تصویر با هاور در ۴ باکس اصلی */
+    .hover-img-wrap img.img-hover { opacity: 0; transition: opacity 0.4s ease-in-out; }
+    .hover-img-wrap:hover img.img-hover { opacity: 1; }
+  </style>
+</head>
+<body class="antialiased selection:bg-npRed selection:text-white">
+
+  <!-- کانتینر اصلی سایت -->
+  <div class="max-w-[1040px] mx-auto bg-white shadow-lg min-h-screen flex flex-col">
+
+    <!-- هدر و منوی ناوبری -->
+    <header class="border-b-4 border-npRed bg-white sticky top-0 z-50 shadow-sm">
+      <!-- بخش بالایی هدر: لوگو و اطلاعات تماس سریع -->
+      <div class="px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-4 border-b border-gray-100">
+        <a href="index.html" class="flex items-center">
+          <img src="images/logo/logo.png" alt="اتوماسیون افق - NP" class="h-12 md:h-14 w-auto object-contain" />
+        </a>
+
+        <!-- جستجو و شماره تماس در دسکتاپ -->
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center text-xs text-gray-600 bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
+            <span class="ml-1 text-npRed font-bold">مشاوره و فروش:</span>
+            <a href="tel:02122621476" dir="ltr" class="font-semibold hover:text-npRed">۰۲۱-۲۲۶۲۱۴۷۶</a>
+          </div>
+          
+          <!-- باکس جستجو (فیلتر زنده در صفحه یا هدایت به محصولات) -->
+          <form action="products.html" method="get" class="relative hidden md:block">
+            <input type="text" name="q" placeholder="جستجو در محصولات..." class="w-48 lg:w-60 text-xs bg-gray-100 border border-gray-200 rounded-full py-2 pr-4 pl-9 focus:outline-none focus:border-npRed focus:bg-white transition" />
+            <button type="submit" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-npRed">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </button>
+          </form>
+
+          <!-- دکمه منوی موبایل -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none" aria-label="منو">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- منوی اصلی دسکتاپ -->
+      <nav class="hidden md:flex items-center justify-between px-6 bg-gray-50 text-sm font-medium text-gray-700">
+        <ul class="flex items-center space-x-1 space-x-reverse">
+          <li><a href="index.html" style="color:#9e1b22; border-bottom:2px solid #9e1b22;" class="block px-4 py-3 text-npRed font-bold border-b-2 border-npRed">صفحه اصلی</a></li>
+          <li><a href="products.html" class="block px-4 py-3 hover:text-npRed hover:bg-white transition">محصولات و تجهیزات</a></li>
+          <li><a href="solutions.html" class="block px-4 py-3 hover:text-npRed hover:bg-white transition">راهکارهای BMS</a></li>
+          <li><a href="archive.html?cat=articles" class="block px-4 py-3 hover:text-npRed hover:bg-white transition">مقالات و آموزش</a></li>
+          <li><a href="archive.html?cat=news" class="block px-4 py-3 hover:text-npRed hover:bg-white transition">اخبار و تازه‌ها</a></li>
+          <li><a href="about-contact.html" class="block px-4 py-3 hover:text-npRed hover:bg-white transition">درباره ما و تماس</a></li>
+        </ul>
+        <span class="text-[11px] text-gray-400">آرشیو رسمی محصولات National Protect</span>
+      </nav>
+
+      <!-- منوی کشویی موبایل -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2 shadow-inner">
+        <form action="products.html" method="get" class="relative mb-3">
+          <input type="text" name="q" placeholder="جستجو در محصولات..." class="w-full text-xs bg-gray-100 border border-gray-200 rounded-lg py-2.5 pr-3 pl-9 focus:outline-none focus:border-npRed" />
+          <button type="submit" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </button>
+        </form>
+        <a href="index.html" class="block py-2 px-3 rounded-lg bg-red-50 text-npRed font-bold text-sm" >صفحه اصلی</a>
+        <a href="products.html" class="block py-2 px-3 rounded-lg hover:bg-gray-50 text-gray-700 text-sm">محصولات و تجهیزات</a>
+        <a href="solutions.html" class="block py-2 px-3 rounded-lg hover:bg-gray-50 text-gray-700 text-sm">راهکارهای BMS</a>
+        <a href="archive.html?cat=articles" class="block py-2 px-3 rounded-lg hover:bg-gray-50 text-gray-700 text-sm">مقالات و آموزش</a>
+        <a href="archive.html?cat=news" class="block py-2 px-3 rounded-lg hover:bg-gray-50 text-gray-700 text-sm">اخبار و تازه‌ها</a>
+        <a href="about-contact.html" class="block py-2 px-3 rounded-lg hover:bg-gray-50 text-gray-700 text-sm">درباره ما و تماس</a>
+      </div>
+    </header>
+    <!-- بخش اصلی محتوا -->
+    <main class="flex-grow p-4 md:p-6 space-y-8">
+
+      <!-- اسلایدر اصلی ۱۵ تصویری -->
+      <section class="relative rounded-xl overflow-hidden shadow-md border border-gray-200 bg-gray-900 aspect-[16/7] min-h-[200px]" id="hero-slider">
+        <div id="slides-wrapper" class="w-full h-full relative">
+          <!-- اسلایدها توسط جاوااسکریپت از روی آرایه دقیق تصاویر بارگذاری می‌شوند -->
+        </div>
+
+        <!-- دکمه‌های قبلی و بعدی -->
+        <button id="prev-slide" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-npRed text-white p-2 rounded-full transition" aria-label="قبلی">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+        <button id="next-slide" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-npRed text-white p-2 rounded-full transition" aria-label="بعدی">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+
+        <!-- نقاط ناوبری پایین اسلایدر -->
+        <div id="slider-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-wrap justify-center gap-1.5 px-3 py-1 rounded-full bg-black/30 backdrop-blur-sm"></div>
+      </section>
+
+      <!-- نوار اخبار و تازه‌ها -->
+      <section class="bg-gray-50 border border-gray-200 rounded-lg p-3 flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-xs">
+        <a href="archive.html?cat=news" class="bg-npRed text-white text-xs font-bold px-3 py-1.5 rounded-md shrink-0 hover:bg-npRedDark transition">
+          اخبار و تازه‌ها:
+        </a>
+        <div class="overflow-hidden flex-grow text-xs md:text-sm text-gray-700 font-medium">
+          <a id="news-ticker-link" href="article.html?id=213" class="hover:text-npRed transition block truncate">
+            آغاز عرضه سری محصولات وای فای و کنترل اینترنتی
+          </a>
+        </div>
+      </section>
+
+      <!-- ۴ باکس دسته‌بندی اصلی -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="products.html?cat=lighting" class="group bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition">
+          <div class="bg-gray-50 px-3 py-2.5 border-b border-gray-100 text-center">
+            <h3 class="text-xs font-bold text-gray-800 group-hover:text-npRed transition">سیستم‌های کنترل روشنایی</h3>
+          </div>
+          <div class="relative aspect-[4/3] overflow-hidden hover-img-wrap">
+            <img src="images/ax/pic6.jpg" alt="کنترل روشنایی" class="w-full h-full object-cover" />
+            <img src="images/ax/pic6-hover.jpg" alt="" class="img-hover absolute inset-0 w-full h-full object-cover" />
+          </div>
+        </a>
+
+        <a href="products.html?cat=wifi" class="group bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition">
+          <div class="bg-gray-50 px-3 py-2.5 border-b border-gray-100 text-center">
+            <h3 class="text-xs font-bold text-gray-800 group-hover:text-npRed transition">دستگاه‌های WiFi و کنترل اینترنتی</h3>
+          </div>
+          <div class="relative aspect-[4/3] overflow-hidden hover-img-wrap">
+            <img src="images/ax/wifi_devices.jpg" alt="دستگاه‌های WiFi" class="w-full h-full object-cover" />
+            <img src="images/ax/wifi_devices-hover.jpg" alt="" class="img-hover absolute inset-0 w-full h-full object-cover" />
+          </div>
+        </a>
+
+        <a href="about-contact.html#intro" class="group bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition">
+          <div class="bg-gray-50 px-3 py-2.5 border-b border-gray-100 text-center">
+            <h3 class="text-xs font-bold text-gray-800 group-hover:text-npRed transition">معرفی سیستم‌های هوشمند NP</h3>
+          </div>
+          <div class="relative aspect-[4/3] overflow-hidden hover-img-wrap">
+            <img src="images/ax/learn.jpg" alt="معرفی سیستم‌ها" class="w-full h-full object-cover" />
+            <img src="images/ax/learn-hover.jpg" alt="" class="img-hover absolute inset-0 w-full h-full object-cover" />
+          </div>
+        </a>
+
+        <a href="about-contact.html#estimate" class="group bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition">
+          <div class="bg-gray-50 px-3 py-2.5 border-b border-gray-100 text-center">
+            <h3 class="text-xs font-bold text-gray-800 group-hover:text-npRed transition">برآورد هزینه</h3>
+          </div>
+          <div class="relative aspect-[4/3] overflow-hidden hover-img-wrap">
+            <img src="images/ax/budg.jpg" alt="برآورد هزینه" class="w-full h-full object-cover" />
+            <img src="images/ax/budg-hover.jpg" alt="" class="img-hover absolute inset-0 w-full h-full object-cover" />
+          </div>
+        </a>
+      </section>
+      <!-- راهکارهای BMS و هوشمندسازی -->
+      <section class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-xs">
+        <div class="bg-gradient-to-l from-gray-100 to-gray-50 px-4 py-2.5 border-b border-gray-200 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-npOrange">
+            <a href="solutions.html" class="hover:text-npRed transition">راهکارهای BMS و هوشمندسازی</a>
+          </h2>
+          <a href="solutions.html" class="text-xs text-gray-500 hover:text-npRed">مشاهده همه ←</a>
+        </div>
+        <div class="p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-center">
+          <a href="solutions.html#apartment" class="group flex flex-col items-center p-2 rounded-lg hover:bg-gray-50 transition">
+            <img src="images/ax/aparteman.png" alt="آپارتمان‌ها" class="h-14 w-auto object-contain mb-2 group-hover:scale-105 transition" />
+            <span class="text-xs font-semibold text-gray-700 group-hover:text-npRed">آپارتمان‌ها</span>
+          </a>
+          <a href="solutions.html#villa" class="group flex flex-col items-center p-2 rounded-lg hover:bg-gray-50 transition">
+            <img src="images/ax/vila.png" alt="خانه‌های ویلایی" class="h-14 w-auto object-contain mb-2 group-hover:scale-105 transition" />
+            <span class="text-xs font-semibold text-gray-700 group-hover:text-npRed">خانه‌های ویلایی</span>
+          </a>
+          <a href="solutions.html#office" class="group flex flex-col items-center p-2 rounded-lg hover:bg-gray-50 transition">
+            <img src="images/ax/edari.png" alt="ساختمان‌های اداری" class="h-14 w-auto object-contain mb-2 group-hover:scale-105 transition" />
+            <span class="text-xs font-semibold text-gray-700 group-hover:text-npRed">ساختمان‌های اداری</span>
+          </a>
+          <a href="solutions.html#commercial" class="group flex flex-col items-center p-2 rounded-lg hover:bg-gray-50 transition">
+            <img src="images/ax/tejari.png" alt="واحدهای تجاری" class="h-14 w-auto object-contain mb-2 group-hover:scale-105 transition" />
+            <span class="text-xs font-semibold text-gray-700 group-hover:text-npRed">واحدهای تجاری</span>
+          </a>
+          <a href="solutions.html#complex" class="group flex flex-col items-center p-2 rounded-lg hover:bg-gray-50 transition">
+            <img src="images/ax/mojtama.png" alt="مجتمع‌های ساختمانی" class="h-14 w-auto object-contain mb-2 group-hover:scale-105 transition" />
+            <span class="text-xs font-semibold text-gray-700 group-hover:text-npRed">مجتمع‌های ساختمانی</span>
+          </a>
+          <a href="solutions.html#hotel" class="group flex flex-col items-center p-2 rounded-lg hover:bg-gray-50 transition">
+            <img src="images/ax/hotel.png" alt="هتل‌ها" class="h-14 w-auto object-contain mb-2 group-hover:scale-105 transition" />
+            <span class="text-xs font-semibold text-gray-700 group-hover:text-npRed">هتل‌ها</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- تازه‌های افق (اخبار تصویری) -->
+      <section class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-xs">
+        <div class="bg-gradient-to-l from-gray-100 to-gray-50 px-4 py-2.5 border-b border-gray-200 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-npOrange">
+            <a href="archive.html?cat=news" class="hover:text-npRed transition">تازه‌های افق</a>
+          </h2>
+          <div class="flex items-center gap-1">
+            <button onclick="scrollCarousel('news-carousel', 300)" class="p-1 rounded bg-white border border-gray-200 hover:bg-npRed hover:text-white transition text-xs" aria-label="قبلی">❯</button>
+            <button onclick="scrollCarousel('news-carousel', -300)" class="p-1 rounded bg-white border border-gray-200 hover:bg-npRed hover:text-white transition text-xs" aria-label="بعدی">❮</button>
+          </div>
+        </div>
+        <div id="news-carousel" class="p-4 flex gap-4 overflow-x-auto no-scrollbar scroll-smooth">
+          <!-- کارت‌های خبری توسط جاوااسکریپت ساخته می‌شوند -->
+        </div>
+      </section>
+
+      <!-- تجهیزات کنترل روشنایی و تاسیسات (محصولات) -->
+      <section class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-xs">
+        <div class="bg-gradient-to-l from-gray-100 to-gray-50 px-4 py-2.5 border-b border-gray-200 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-npOrange">
+            <a href="products.html" class="hover:text-npRed transition">تجهیزات کنترل روشنایی و تاسیسات</a>
+          </h2>
+          <div class="flex items-center gap-2">
+            <a href="products.html" class="text-xs text-npRed font-semibold hover:underline">لیست کامل محصولات</a>
+            <button onclick="scrollCarousel('products-carousel', 260)" class="p-1 rounded bg-white border border-gray-200 hover:bg-npRed hover:text-white transition text-xs" aria-label="قبلی">❯</button>
+            <button onclick="scrollCarousel('products-carousel', -260)" class="p-1 rounded bg-white border border-gray-200 hover:bg-npRed hover:text-white transition text-xs" aria-label="بعدی">❮</button>
+          </div>
+        </div>
+        <div id="products-carousel" class="p-4 flex gap-4 overflow-x-auto no-scrollbar scroll-smooth">
+          <!-- کارت‌های محصولات توسط جاوااسکریپت از لیست کامل محصولات ساخته می‌شوند -->
+        </div>
+      </section>
+
+    </main>
+    <!-- فوتر ۴ ستونه -->
+    <footer class="bg-gray-100 border-t-4 border-gray-300 text-gray-700 text-xs">
+      <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- ستون ۱: مقالات و خبرنامه -->
+        <div class="space-y-4">
+          <div>
+            <h3 class="font-bold text-npRed text-sm border-b border-gray-300 pb-1.5 mb-2">مقالات هوشمندسازی</h3>
+            <ul class="space-y-1.5">
+              <li><a href="article.html?id=201" class="hover:text-npRed transition">• اهمیت پروتکل ارتباطی در BMS</a></li>
+            </ul>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-gray-200">
+            <h4 class="font-bold text-gray-800 mb-1">خبرنامه</h4>
+            <p class="text-[11px] text-gray-500 mb-2">اطلاع از تازه‌ترین محصولات و اخبار:</p>
+            <form onsubmit="event.preventDefault(); alert('اطلاعات شما در آرشیو ثبت شد.');" class="space-y-2">
+              <input type="text" placeholder="نام" class="w-full px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded text-xs" />
+              <input type="email" placeholder="ایمیل" class="w-full px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded text-xs" />
+              <button type="submit" class="w-full bg-npRed text-white py-1.5 rounded font-medium hover:bg-npRedDark transition">ثبت</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ستون ۲: منابع آموزشی -->
+        <div>
+          <h3 class="font-bold text-npRed text-sm border-b border-gray-300 pb-1.5 mb-2">منابع آموزشی</h3>
+          <ul class="space-y-1.5 text-gray-600">
+            <li><a href="article.html?id=181" class="hover:text-npRed">• شبکه محلی بی سیم WiFi</a></li>
+            <li><a href="article.html?id=180" class="hover:text-npRed">• انواع لامپ در روشنایی</a></li>
+            <li><a href="article.html?id=179" class="hover:text-npRed">• تعریف و پیدایش اتوماسیون</a></li>
+            <li><a href="archive.html?cat=learning" class="text-npRed font-semibold mt-2 inline-block">مشاهده همه ۱۰ منبع آموزشی ←</a></li>
+          </ul>
+        </div>
+
+        <!-- ستون ۳: اخبار سایت -->
+        <div>
+          <h3 class="font-bold text-npRed text-sm border-b border-gray-300 pb-1.5 mb-2">اخبار سایت</h3>
+          <ul class="space-y-1.5 text-gray-600">
+            <li><a href="article.html?id=213" class="hover:text-npRed">• عرضه محصولات وای فای</a></li>
+            <li><a href="article.html?id=204" class="hover:text-npRed">• اپلیکیشن آیفون خانه هوشمند</a></li>
+            <li><a href="article.html?id=202" class="hover:text-npRed">• پروژه کنترل روشنایی ۱۴۲۰ کانال</a></li>
+            <li><a href="archive.html?cat=news" class="text-npRed font-semibold mt-2 inline-block">آرشیو کامل اخبار ←</a></li>
+          </ul>
+        </div>
+
+        <!-- ستون ۴: تماس با ما -->
+        <div class="space-y-2">
+          <h3 class="font-bold text-npRed text-sm border-b border-gray-300 pb-1.5 mb-2">تماس با ما</h3>
+          <p><strong class="text-gray-800">دفتر مرکزی:</strong> تهران، ۲۲۶۲۱۴۷۲ - ۲۲۶۲۱۴۷۴</p>
+          <p><strong class="text-gray-800">مشاوره و فروش:</strong> ۰۲۱-۲۲۶۲۱۴۷۶</p>
+          <p><strong class="text-gray-800">ساعت کاری:</strong> شنبه تا چهارشنبه ۹ تا ۱۷</p>
+          <p><strong class="text-gray-800">مرکز پخش:</strong> شرکت تجارت الکترونیک عرش گستر (خیابان مطهری، خیابان اورامان)</p>
+        </div>
+
+      </div>
+
+      <!-- نوار کپی‌رایت -->
+      <div class="bg-gray-200 px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-gray-300">
+        <p class="text-[11px] text-gray-600">Copyright 2016 © By National Protect. All rights reserved.</p>
+        <img src="images/logo/footer-logo.png" alt="NP Footer" class="h-8 w-auto" />
+      </div>
+    </footer>
+  </div>
+
+  <!-- اتصال به فایل داده و اسکریپت اصلی -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

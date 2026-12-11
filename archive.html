@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آرشیو اخبار و مقالات آموزشی | اتوماسیون افق - NP</title>
+  <link href="templates/ofogh/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tab-bar { display: flex; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { padding: 8px 18px; border: 1px solid #ddd; background: #fff; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; color: #444; }
+    .tab-btn.active { background: #9e1b22; color: #fff; border-color: #9e1b22; }
+    .art-list { display: flex; flex-direction: column; gap: 14px; }
+    .art-card { display: grid; grid-template-columns: 180px 1fr; gap: 16px; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; background: #fff; align-items: center; }
+    @media (max-width: 640px) { .art-card { grid-template-columns: 1fr; } }
+    .art-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid #eee; }
+    .art-card h3 { font-size: 14px; color: #9e1b22; margin-bottom: 6px; }
+    .art-card p { font-size: 12.5px; color: #555; line-height: 1.7; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="max-w-[1040px]">
+    <header>
+      <div>
+        <a href="index.html"><img src="images/logo/logo.png" alt="اتوماسیون افق - NP" /></a>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="font-size:12px; background:#f9fafb; padding:6px 12px; border-radius:8px; border:1px solid #eee;">
+            <strong style="color:#9e1b22;">مشاوره و فروش:</strong> <a href="tel:02122621476" dir="ltr">۰۲۱-۲۲۶۲۱۴۷۶</a>
+          </div>
+          <button id="mobile-menu-btn" aria-label="منو">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="products.html">محصولات و تجهیزات</a></li>
+          <li><a href="solutions.html">راهکارهای BMS</a></li>
+          <li><a href="archive.html?cat=articles">مقالات و آموزش</a></li>
+          <li><a href="archive.html?cat=news">اخبار و تازه‌ها</a></li>
+          <li><a href="about-contact.html">درباره ما و تماس</a></li>
+        </ul>
+        <span>آرشیو دانشنامه و رویدادهای NP</span>
+      </nav>
+      <div id="mobile-menu" class="hidden">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="products.html">محصولات و تجهیزات</a>
+        <a href="solutions.html">راهکارهای BMS</a>
+        <a href="archive.html?cat=articles">مقالات و آموزش</a>
+        <a href="archive.html?cat=news">اخبار و تازه‌ها</a>
+        <a href="about-contact.html">درباره ما و تماس</a>
+      </div>
+    </header>
+
+    <main style="padding-top:20px;">
+      <div class="tab-bar">
+        <button class="tab-btn active" id="btn-news" onclick="switchTab('news')">اخبار و رویدادها</button>
+        <button class="tab-btn" id="btn-articles" onclick="switchTab('articles')">مقالات و منابع آموزشی</button>
+      </div>
+      <div id="archive-container" class="art-list"></div>
+    </main>
+
+    <footer>
+      <div>
+        <div>
+          <h3>دسترسی سریع</h3>
+          <ul>
+            <li><a href="index.html">• صفحه اصلی</a></li>
+            <li><a href="products.html">• لیست محصولات</a></li>
+            <li><a href="solutions.html">• راهکارهای BMS</a></li>
+          </ul>
+        </div>
+        <div style="grid-column: span 3;">
+          <h3>تماس با اتوماسیون افق</h3>
+          <p><strong>دفتر مرکزی:</strong> تهران، ۲۲۶۲۱۴۷۲ - ۲۲۶۲۱۴۷۴ | <strong>مشاوره و فروش:</strong> ۰۲۱-۲۲۶۲۱۴۷۶</p>
+        </div>
+      </div>
+      <div>
+        <p>Copyright 2016 © By National Protect. All rights reserved.</p>
+        <img src="images/logo/footer-logo.png" alt="NP Footer" />
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    function switchTab(cat) {
+      document.getElementById("btn-news").classList.toggle("active", cat === "news");
+      document.getElementById("btn-articles").classList.toggle("active", cat === "articles");
+      const list = cat === "news" ? (typeof NEWS_CAROUSEL !== "undefined" ? NEWS_CAROUSEL : []) : (typeof ARTICLES_DATA !== "undefined" ? ARTICLES_DATA : []);
+      const container = document.getElementById("archive-container");
+
+      container.innerHTML = list.map(item => `
+        <article class="art-card">
+          <a href="article.html?type=${cat}&id=${item.id}"><img src="${item.img || 'images/logo/logo.png'}" alt="${getTxt(item, 'title')}" /></a>
+          <div>
+            <h3><a href="article.html?type=${cat}&id=${item.id}">${getTxt(item, 'title')}</a></h3>
+            <p>${item.intro || "مطالعه متن کامل مطلب در آرشیو اتوماسیون افق..."}</p>
+            <a href="article.html?type=${cat}&id=${item.id}" style="font-size:12px; color:#9e1b22; font-weight:bold;">مطالعه کامل مطلب ←</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
+        document.getElementById("mobile-menu")?.classList.toggle("hidden");
+      });
+      const cat = new URLSearchParams(window.location.search).get("cat") || "news";
+      switchTab(cat === "articles" || cat === "learning" ? "articles" : "news");
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
